@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemba Concepts | Interactive Outreach Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 12px;background:#eef1ee;color:#24302a;font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,530px);background:#fff;border:1px solid #d9e0db;border-radius:18px;overflow:hidden;box-shadow:0 18px 65px #14361b12}
+header{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #e6ebe7}
+.avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e6f0e8;color:#306b42;font-weight:700;flex-shrink:0}
+header strong{display:block;font-size:16px} small{display:block;color:#66736c;font-size:12px}section{padding:24px}p{margin:0 0 16px}.options{display:grid;gap:9px;margin:18px 0 20px}
+button{font:inherit;cursor:pointer}.option{display:flex;align-items:center;gap:11px;text-align:left;background:white;border:1px solid #bdc9c0;border-radius:9px;padding:13px;color:#26382c;transition:background .15s,border-color .15s}.option:hover,.option:focus-visible{background:#f1f7f2;border-color:#40824f;outline:2px solid #91bd9b;outline-offset:2px}.dot{width:19px;height:19px;flex-shrink:0;border:1.6px solid #86978a;border-radius:50%;display:grid;place-items:center}.option[aria-pressed=true]{background:#eaf4eb;border-color:#397d4a}.option[aria-pressed=true] .dot{background:#397d4a;border-color:#397d4a}.option[aria-pressed=true] .dot:after{content:"";width:5px;height:9px;transform:rotate(45deg);border:solid white;border-width:0 2px 2px 0;margin-top:-2px}
+a{color:#377b47}.signature{margin-bottom:0}.conversation{margin-top:23px;border-top:1px solid #e6ebe7;padding-top:20px}.conversation[hidden]{display:none}.outgoing{background:#397d4a;color:white;border-radius:14px 14px 3px 14px;padding:11px 14px;margin:0 0 16px auto;width:fit-content;max-width:92%}.incoming{background:#f3f5f3;border:1px solid #e1e8e1;padding:13px 15px;border-radius:3px 14px 14px 14px}.incoming p{margin:5px 0 0}.reset{margin-top:18px;padding:9px 16px;background:white;border:1px solid #c4cec5;border-radius:8px;color:#35463a}.reset:hover{background:#edf4ee}.reset:focus-visible{outline:2px solid #397d4a;outline-offset:2px}footer{padding:12px 24px;border-top:1px solid #e6ebe7;background:#fafbf9;color:#6c776e;font-size:12px}
+@media(max-width:400px){section{padding:18px}header{padding:16px 18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="avatar" aria-hidden="true">AG</div><div><strong>Aditya Gupta</strong><small>Gemba Concepts</small></div></header>
+<section>
+<p>Hi Rajesh Ji,</p>
+<p>I hope you had a chance to run through our profile and see the work we've been delivering.</p>
+<p>To make it easy, please select one of the following options:</p>
+<div class="options" aria-label="Select your response">
+<button class="option" type="button" aria-pressed="false" data-choice="0"><span class="dot" aria-hidden="true"></span>Would like to connect</button>
+<button class="option" type="button" aria-pressed="false" data-choice="1"><span class="dot" aria-hidden="true"></span>Connect, but not now</button>
+<button class="option" type="button" aria-pressed="false" data-choice="2"><span class="dot" aria-hidden="true"></span>Would like to refer someone</button>
+</div>
+<p class="signature">Regards,<br>Aditya Gupta<br><a href="https://www.gembaconcepts.com" target="_blank" rel="noopener noreferrer">www.gembaconcepts.com</a></p>
+<div class="conversation" id="conversation" hidden aria-live="polite">
+<div class="outgoing" id="selection"></div>
+<div class="incoming"><small>Aditya Gupta · Simulated automated response</small><p id="reply"></p></div>
+<button class="reset" id="reset" type="button">Reset test</button>
+</div>
+</section>
+<footer>Interactive test only. Responses are simulated locally; no messages or data are sent.</footer>
+</main>
+<script>
+const replies=[
+"Thank you for your interest. I'd be happy to connect. Please let me know a convenient time for a brief discussion.",
+"Absolutely, no problem. I'll reconnect with you at a more convenient time.",
+"Thank you. Could you please share the person's name and preferred contact details, with their permission?"
+];
+const options=[...document.querySelectorAll('.option')];
+const conversation=document.getElementById('conversation');
+const selection=document.getElementById('selection');
+const reply=document.getElementById('reply');
+options.forEach(button=>button.addEventListener('click',()=>{
+ options.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ selection.textContent=button.textContent.trim();
+ reply.textContent=replies[Number(button.dataset.choice)];
+ conversation.hidden=false;
+}));
+document.getElementById('reset').addEventListener('click',()=>{
+ options.forEach(item=>item.setAttribute('aria-pressed','false'));
+ conversation.hidden=true; selection.textContent='';reply.textContent=''; options[0].focus();
+});
+</script>
+</body>
+</html>
